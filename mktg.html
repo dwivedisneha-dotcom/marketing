@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Management - Day 1</title>
+    <style>
+        /* Modern UI & Reset */
+        body, html { 
+            margin: 0; padding: 0; 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            background-color: #0f172a; /* Deep slate background */
+            overflow: hidden; 
+        }
+        
+        /* Background Gradient for the whole screen */
+        .presentation-wrapper { 
+            position: relative; width: 100vw; height: 100vh; 
+            display: flex; justify-content: center; align-items: center; 
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); 
+        }
+
+        /* Slide Styling */
+        .slide { 
+            position: absolute; 
+            width: 75%; max-width: 1000px; height: 70%; max-height: 600px; 
+            background: #ffffff; 
+            border-radius: 16px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5); 
+            padding: 50px 70px; box-sizing: border-box; 
+            opacity: 0; 
+            transform: translateY(30px) scale(0.98); 
+            transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1); 
+            pointer-events: none; 
+            display: flex; flex-direction: column; justify-content: center; 
+        }
+        
+        .slide.active { 
+            opacity: 1; 
+            transform: translateY(0) scale(1); 
+            pointer-events: auto; 
+        }
+
+        /* Typography */
+        .slide-tag {
+            text-transform: uppercase; letter-spacing: 2px;
+            color: #3b82f6; font-size: 0.9rem; font-weight: bold; margin-bottom: 10px;
+        }
+        h1 { 
+            color: #0f172a; font-size: 2.8rem; margin-top: 0; margin-bottom: 15px; 
+            border-bottom: 4px solid #f59e0b; padding-bottom: 15px; display: inline-block; 
+        }
+        h2 { color: #334155; font-size: 1.8rem; margin-top: 0; }
+        p { font-size: 1.25rem; line-height: 1.7; color: #475569; }
+        
+        ul { margin-top: 15px; padding-left: 25px; }
+        li { font-size: 1.15rem; line-height: 1.6; color: #475569; margin-bottom: 12px; }
+        .highlight { font-weight: 700; color: #1e40af; }
+        
+        /* Bottom Controls */
+        .controls { 
+            position: absolute; bottom: 6%; width: 100%; 
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 12.5%; box-sizing: border-box; z-index: 10; 
+        }
+        button { 
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); 
+            color: white; padding: 12px 28px; font-size: 1.1rem; font-weight: bold;
+            border-radius: 30px; cursor: pointer; transition: all 0.3s ease; 
+            backdrop-filter: blur(10px);
+        }
+        button:hover:not(:disabled) { background: white; color: #0f172a; transform: translateY(-2px); }
+        button:disabled { opacity: 0.2; cursor: not-allowed; border-color: transparent; }
+        
+        .slide-counter { color: rgba(255,255,255,0.6); font-size: 1.1rem; letter-spacing: 1px; }
+
+        /* Top Progress Bar */
+        .progress-container { position: absolute; top: 0; left: 0; width: 100%; height: 6px; background: rgba(255,255,255,0.1); z-index: 20; }
+        .progress-bar { height: 100%; background: #f59e0b; width: 0%; transition: width 0.4s ease; }
+    </style>
+</head>
+<body>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div class="presentation-wrapper">
+        
+        <!-- Slide 1 -->
+        <div class="slide active">
+            <div class="slide-tag">Module 1 • Day 1</div>
+            <h1>Introduction to Marketing</h1>
+            <p>Welcome to Day 1 of your Marketing Management masterclass. Today, we lay the foundation by defining what marketing truly is beyond just "selling."</p>
+            <ul>
+                <li><span class="highlight">The Formal Definition:</span> Marketing is the activity, set of institutions, and processes for creating, communicating, delivering, and exchanging offerings that have value.</li>
+                <li><span class="highlight">The Core Objective:</span> Identifying and meeting human and social needs profitably.</li>
+                <li><span class="highlight">The Misconception:</span> Marketing is not just advertising. Selling is only the tip of the marketing iceberg. If the marketing is perfect, the product sells itself.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+            <div class="slide-tag">Evolution of Strategy</div>
+            <h1>The 4 Marketing Orientations</h1>
+            <p>How businesses approach the market has evolved drastically over the last century:</p>
+            <ul>
+                <li><span class="highlight">1. Production Concept:</span> "If we make it cheap and available, they will buy it." Focuses on high production efficiency and mass distribution.</li>
+                <li><span class="highlight">2. Product Concept:</span> "Build a better mousetrap." Focuses on quality and features, assuming customers want the most innovative product.</li>
+                <li><span class="highlight">3. Selling Concept:</span> "Push the product." Assumes consumers won't buy enough unless heavily persuaded through aggressive sales and promotion.</li>
+                <li><span class="highlight">4. Marketing Concept:</span> "Find the right products for your customers, not the right customers for your product." Focuses on customer needs before creation.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+            <div class="slide-tag">Modern Framework</div>
+            <h1>The Holistic Marketing Concept</h1>
+            <p>Today's top companies use a "Holistic" approach, recognizing that everything matters. It rests on four broad pillars:</p>
+            <ul>
+                <li><span class="highlight">Relationship Marketing:</span> Building mutually satisfying, long-term bonds with customers, suppliers, and distributors to earn and retain their business.</li>
+                <li><span class="highlight">Integrated Marketing:</span> Ensuring all communications (ads, PR, direct mail) and channels work seamlessly together to deliver a unified message.</li>
+                <li><span class="highlight">Internal Marketing:</span> Training and motivating employees to serve customers well. Marketing isn't just a department; it's a company-wide culture.</li>
+                <li><span class="highlight">Performance Marketing:</span> Understanding the financial and non-financial returns to business and society (ROI, market share, ethics, environment).</li>
+            </ul>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide">
+            <div class="slide-tag">Value Proposition</div>
+            <h1>Customer Perceived Value (CPV)</h1>
+            <p>Why does a customer choose one brand over another? They are value-maximizers.</p>
+            <ul>
+                <li><span class="highlight">The Equation:</span> <strong>CPV = Total Customer Benefit minus Total Customer Cost.</strong></li>
+                <li><span class="highlight">Customer Benefits:</span> Include product value, service value, personnel value, and image value (how the brand makes them feel).</li>
+                <li><span class="highlight">Customer Costs:</span> Include monetary cost, time cost, energy cost, and psychological cost (stress of choosing or learning a new product).</li>
+                <li><span class="highlight">Satisfaction vs. Loyalty:</span> Satisfaction happens when performance matches expectations. Loyalty is built when performance <em>exceeds</em> expectations consistently.</li>
+            </ul>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="controls">
+            <button id="prev-btn" onclick="prevSlide()" disabled>&#8592; Previous</button>
+            <div class="slide-counter"><span id="current-slide">1</span> / <span id="total-slides">4</span></div>
+            <button id="next-btn" onclick="nextSlide()">Next &#8594;</button>
+        </div>
+
+    </div>
+
+    <!-- JavaScript for Presentation Logic -->
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const currentSlideText = document.getElementById('current-slide');
+        const progressBar = document.getElementById('progress-bar');
+
+        function updateUI() {
+            // Update active class
+            slides.forEach((slide, index) => {
+                if(index === currentSlideIndex) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            // Update buttons
+            prevBtn.disabled = currentSlideIndex === 0;
+            nextBtn.disabled = currentSlideIndex === totalSlides - 1;
+
+            // Update counter and progress bar
+            currentSlideText.innerText = currentSlideIndex + 1;
+            const progressPercentage = ((currentSlideIndex + 1) / totalSlides) * 100;
+            progressBar.style.width = progressPercentage + '%';
+        }
+
+        function nextSlide() {
+            if(currentSlideIndex < totalSlides - 1) {
+                currentSlideIndex++;
+                updateUI();
+            }
+        }
+
+        function prevSlide() {
+            if(currentSlideIndex > 0) {
+                currentSlideIndex--;
+                updateUI();
+            }
+        }
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'ArrowRight' || e.key === 'Space') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Initialize UI
+        updateUI();
+    </script>
+</body>
+</html>
